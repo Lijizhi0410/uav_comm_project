@@ -1,0 +1,26 @@
+# PyCharm
+.idea/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Experiment results
+results/
+runs/
+logs/
+models/
+checkpoints/
+
+# System files
+Thumbs.db
+.DS_Store
