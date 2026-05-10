@@ -34,7 +34,7 @@ class UAVCommunicationEnvConfig:
 
     # 无人机参数
     uav_altitude: float = 100.0
-    max_uav_move_distance: float = 30.0
+    max_uav_move_distance: float = 10.0
 
     # 信道参数
     carrier_frequency_hz: float = 2.0e9
@@ -56,7 +56,7 @@ class UAVCommunicationEnvConfig:
     # 奖励函数权重
     coverage_reward_weight: float = 1.0
     high_priority_reward_weight: float = 0.3
-    energy_penalty_weight: float = 0.2
+    energy_penalty_weight: float = 1.0
     energy_balance_reward_weight: float = 0.2
 
     random_seed: int = 42

@@ -337,3 +337,64 @@ def plot_user_mobility_trajectory(
         print(f"用户移动轨迹图已保存到: {save_path}")
 
     plt.show()
+
+def plot_dynamic_coverage_curve(
+        time_steps,
+        effective_coverage_history,
+        weighted_effective_coverage_history,
+        high_priority_coverage_history,
+        save_path=None
+):
+    """
+    绘制动态仿真过程中覆盖率随时间变化曲线。
+    """
+
+    from pathlib import Path
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    plt.rcParams["font.sans-serif"] = ["SimHei", "Microsoft YaHei", "Arial"]
+    plt.rcParams["axes.unicode_minus"] = False
+
+    time_steps = np.asarray(time_steps)
+
+    plt.figure(figsize=(9, 6))
+
+    plt.plot(
+        time_steps,
+        np.asarray(effective_coverage_history) * 100,
+        marker="o",
+        linewidth=2,
+        label="有效覆盖率"
+    )
+
+    plt.plot(
+        time_steps,
+        np.asarray(weighted_effective_coverage_history) * 100,
+        marker="s",
+        linewidth=2,
+        label="加权有效覆盖率"
+    )
+
+    plt.plot(
+        time_steps,
+        np.asarray(high_priority_coverage_history) * 100,
+        marker="^",
+        linewidth=2,
+        label="高优先级用户有效覆盖率"
+    )
+
+    plt.xlabel("时间步")
+    plt.ylabel("覆盖率 / %")
+    plt.title("动态用户移动场景下的通信覆盖率变化曲线")
+    plt.grid(True, linestyle="--", alpha=0.4)
+    plt.legend()
+    plt.tight_layout()
+
+    if save_path is not None:
+        save_path = Path(save_path)
+        save_path.parent.mkdir(parents=True, exist_ok=True)
+        plt.savefig(save_path, dpi=300)
+        print(f"动态覆盖率曲线已保存到: {save_path}")
+
+    plt.show()
